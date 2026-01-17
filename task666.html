@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-commerce App User Flow</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.flow {
+  display: flex;
+  justify-content: space-between;
+  margin: 40px 0;
+}
+
+.step {
+  width: 150px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  opacity: 0.3;
+  transform: scale(0.9);
+  transition: all 0.6s ease;
+  cursor: pointer;
+}
+
+.step.active {
+  opacity: 1;
+  transform: scale(1.05);
+  background: linear-gradient(135deg,#00c6ff,#0072ff);
+  box-shadow: 0 0 25px rgba(0,198,255,0.8);
+}
+
+.arrow {
+  font-size: 30px;
+  align-self: center;
+  opacity: 0.6;
+}
+
+.description {
+  background: rgba(0,0,0,0.4);
+  padding: 25px;
+  border-radius: 15px;
+  min-height: 120px;
+  animation: fade 0.6s ease;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg,#ff512f,#dd2476);
+  color: white;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>🛍️ E-commerce App User Flow</h1>
+  <p>Home → Product → Add to Cart → Checkout → Payment</p>
+
+  <div class="flow">
+    <div class="step active">🏠 Home</div>
+    <div class="arrow">➜</div>
+    <div class="step">📦 Product</div>
+    <div class="arrow">➜</div>
+    <div class="step">🛒 Cart</div>
+    <div class="arrow">➜</div>
+    <div class="step">🧾 Checkout</div>
+    <div class="arrow">➜</div>
+    <div class="step">💳 Payment</div>
+  </div>
+
+  <div class="description" id="desc">
+    <h3>Home Screen</h3>
+    <p>User lands on the homepage, browses categories, offers, and featured products.</p>
+  </div>
+
+  <button onclick="nextStep()">Next Step ➡️</button>
+</div>
+
+<script>
+const steps = document.querySelectorAll('.step');
+const desc = document.getElementById('desc');
+
+const content = [
+  {
+    title: "Home Screen",
+    text: "User lands on the homepage, browses categories, offers, and featured products."
+  },
+  {
+    title: "Product Screen",
+    text: "User selects a product, views images, price, description, and reviews."
+  },
+  {
+    title: "Add to Cart",
+    text: "User adds the selected product to cart and reviews selected items."
+  },
+  {
+    title: "Checkout",
+    text: "User enters delivery address, selects shipping options, and reviews order."
+  },
+  {
+    title: "Payment",
+    text: "User completes payment using UPI, card, or wallet and places the order."
+  }
+];
+
+let index = 0;
+
+function nextStep() {
+  steps[index].classList.remove('active');
+  index = (index + 1) % steps.length;
+  steps[index].classList.add('active');
+
+  desc.innerHTML = `
+    <h3>${content[index].title}</h3>
+    <p>${content[index].text}</p>
+  `;
+}
+</script>
+</body>
+</html>
